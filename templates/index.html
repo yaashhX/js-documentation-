@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JS Documentation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css')}}" >
+  </head>
+  <body>
+    <nav id="navbar">
+      <header>JS Documentation</header>
+      <ul>
+        <li><a class="nav-link" href="#Introduction">Introduction</a></li>
+        <li><a class="nav-link" href="#What_you_should_already_know">What you should already know</a></li>
+        <li><a class="nav-link" href="#JavaScript_and_Java">JavaScript and Java</a></li>
+        <li><a class="nav-link" href="#Hello_world">Hello world</a></li>
+        <li><a class="nav-link" href="#Variables">Variables</a></li>
+        <li><a class="nav-link" href="#Declaring_variables">Declaring variables</a></li>
+        <li><a class="nav-link" href="#Variable_scope">Variable scope</a></li>
+        <li><a class="nav-link" href="#Global_variables">Global variables</a></li>
+        <li><a class="nav-link" href="#Constants">Constants</a></li>
+        <li><a class="nav-link" href="#Data_types">Data types</a></li>
+        <li><a class="nav-link" href="#if...else_statement">if...else statement</a></li>
+        <li><a class="nav-link" href="#while_statement">while statement</a></li>
+        <li><a class="nav-link" href="#Function_declarations">Function declarations</a></li>
+        <li><a class="nav-link" href="#Reference">Reference</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-doc">
+      <section class="main-section" id="Introduction">
+        <header>Introduction</header>
+        <article>
+          <p>JavaScript is a cross-platform, object-oriented scripting language. It is a small and lightweight language. Inside a host environment (for example, a web browser), JavaScript can be connected to the objects of its environment to provide programmatic control over them.</p>
+          <p>JavaScript contains a standard library of objects, such as Array, Date, and Math, and a core set of language elements such as operators, control structures, and statements. Core JavaScript can be extended for a variety of purposes by supplementing it with additional objects; for example:</p>
+          <ul>
+            <li>Client-side JavaScript extends the core language by supplying objects to control a browser and its Document Object Model (DOM).</li>
+            <li>Server-side JavaScript extends the core language by supplying objects relevant to running JavaScript on a server.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="main-section" id="What_you_should_already_know">
+        <header>What you should already know</header>
+        <article>
+          <p>This guide assumes you have the following basic background:</p>
+          <ul>
+            <li>A general understanding of the Internet and the World Wide Web (WWW).</li>
+            <li>Good working knowledge of HyperText Markup Language (HTML).</li>
+            <li>Some programming experience. If you are new to programming, try one of the tutorials linked on the main page about JavaScript.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="main-section" id="JavaScript_and_Java">
+        <header>JavaScript and Java</header>
+        <article>
+          <p>JavaScript and Java are similar in some ways but fundamentally different in others. The JavaScript language resembles Java but does not have Java's static typing and strong type checking.</p>
+          <p>In contrast to Java's compile-time system of classes built by declarations, JavaScript supports a runtime system based on a small number of data types. JavaScript has a prototype-based object model, which provides dynamic inheritance. JavaScript also supports functions as first-class objects.</p>
+          <p>JavaScript is very free-form compared to Java. You do not need to declare all variables, classes, or methods. Variables, parameters, and function return types are not explicitly typed.</p>
+        </article>
+      </section>
+
+      <section class="main-section" id="Hello_world">
+        <header>Hello world</header>
+        <article>
+          <p>To get started with writing JavaScript, open the Scratchpad and write your first "Hello world" JavaScript code:</p>
+          <code>
+            function greetMe(yourName) { alert("Hello " + yourName); }
+            greetMe("World");
+          </code>
+          <p>Select the code in the pad and hit Ctrl+R to watch it unfold in your browser!</p>
+        </article>
+      </section>
+
+      <section class="main-section" id="Variables">
+        <header>Variables</header>
+        <article>
+          <p>You use variables as symbolic names for values in your application. The names of variables, called identifiers, conform to certain rules.</p>
+          <p>A JavaScript identifier must start with a letter, underscore (_), or dollar sign ($). You can use Unicode letters and escape sequences in identifiers.</p>
+        </article>
+      </section>
+
+      <section class="main-section" id="Declaring_variables">
+        <header>Declaring variables</header>
+        <article>
+          <p>You can declare a variable in three ways:</p>
+          <p>With the keyword <code>var</code>: <code>var x = 42;</code></p>
+          <p>By assigning a value without a keyword: <code>x = 42;</code> (not recommended)</p>
+          <p>With the keyword <code>let</code>: <code>let y = 13;</code></p>
+        </article>
+      </section>
+
+      <section class="main-section" id="Variable_scope">
+        <header>Variable scope</header>
+        <article>
+          <p>Variables declared outside functions are global; inside functions are local. JavaScript pre-ES6 has function-level scoping only.</p>
+          <code>if (true) { var x = 5; } console.log(x); // 5</code>
+          <p>ES6 introduced block scoping with <code>let</code> and <code>const</code>.</p>
+          <code>if (true) { let y = 5; } console.log(y); // ReferenceError</code>
+        </article>
+      </section>
+
+      <section class="main-section" id="Global_variables">
+        <header>Global variables</header>
+        <article>
+          <p>Global variables are properties of the global object, which is <code>window</code> in browsers. You can access them via <code>window.variable</code>.</p>
+          <p>You can also access them across frames using <code>parent.variable</code>.</p>
+        </article>
+      </section>
+
+      <section class="main-section" id="Constants">
+        <header>Constants</header>
+        <article>
+          <p>Use <code>const</code> to declare a read-only variable. It must be initialized at declaration time and cannot be reassigned.</p>
+          <code>const PI = 3.14;</code>
+          <p>Constants have block scope. You cannot redeclare a constant in the same scope or use the same name as a function or variable.</p>
+          <code>
+            // ERROR<br>
+            function f() {}<br>
+            const f = 5;<br><br>
+            function f2() {<br>
+              const g = 5;<br>
+              var g; // ERROR<br>
+            }
+          </code>
+          <p>However, properties of constant objects can be modified:</p>
+          <code>
+            const MY_OBJECT = {"key": "value"};<br>
+            MY_OBJECT.key = "otherValue";
+          </code>
+        </article>
+      </section>
+
+      <section class="main-section" id="Data_types">
+        <header>Data types</header>
+        <article>
+          <p>JavaScript has seven data types:</p>
+          <ul>
+            <li>Boolean</li>
+            <li>null</li>
+            <li>undefined</li>
+            <li>Number</li>
+            <li>String</li>
+            <li>Symbol (ES6)</li>
+            <li>Object</li>
+          </ul>
+          <p>Objects and functions are key structures in JavaScript and support more complex behavior.</p>
+        </article>
+      </section>
+
+      <section class="main-section" id="if...else_statement">
+        <header>if...else statement</header>
+        <article>
+          <p>Use <code>if</code> to execute code based on a condition:</p>
+          <code>
+            if (condition) {<br>
+              statement_1;<br>
+            } else {<br>
+              statement_2;<br>
+            }
+          </code>
+          <p>You can chain with <code>else if</code> for multiple conditions:</p>
+          <code>
+            if (condition1) {<br>
+              statement1;<br>
+            } else if (condition2) {<br>
+              statement2;<br>
+            } else {<br>
+              finalStatement;<br>
+            }
+          </code>
+        </article>
+      </section>
+
+      <section class="main-section" id="while_statement">
+        <header>while statement</header>
+        <article>
+          <p>The <code>while</code> loop executes as long as the condition evaluates to true.</p>
+          <code>
+            let n = 0;<br>
+            while (n &lt; 3) {<br>
+              n++;<br>
+            }
+          </code>
+        </article>
+      </section>
+
+      <section class="main-section" id="Function_declarations">
+        <header>Function declarations</header>
+        <article>
+          <p>A function declaration defines a named function:</p>
+          <code>
+            function square(number) {<br>
+              return number * number;<br>
+            }
+          </code>
+        </article>
+      </section>
+
+      <section class="main-section" id="Reference">
+        <header>Reference</header>
+        <article>
+          <p>For more information, see the Mozilla Developer Network (MDN) documentation on JavaScript.</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

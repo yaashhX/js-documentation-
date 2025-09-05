@@ -1,0 +1,193 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: black;
+  color: white;
+  scroll-behavior: smooth; 
+  display: flex;
+  flex-direction: row;
+}
+
+
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px; 
+  height: 100%;
+  background-color: #333;
+  padding-top: 20px;
+  padding-left: 10px;
+  padding-right: 10px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+#navbar header {
+  font-size: 24px;
+  font-weight: bold;
+  color: #f44336; 
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#navbar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#navbar ul li {
+  margin: 10px 0;
+}
+
+#navbar ul li a {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  padding: 10px;
+  border-radius: 5px;
+  display: block;
+  transition: background-color 0.3s;
+}
+
+#navbar ul li a:hover {
+  background-color: #f44336;
+}
+
+
+#main-doc {
+  margin-left: 270px; 
+  padding: 20px;
+  width: calc(100% - 270px); 
+}
+
+
+.main-section {
+  margin-bottom: 40px;
+}
+
+.main-section header {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #f44336;
+  text-align: center;
+}
+
+main article {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 20px;
+  padding: 20px;
+  background-color: #222;
+  border-radius: 8px;
+}
+main article code {
+  display: block;
+  background-color: #444;
+  padding: 10px;
+  border-radius: 5px;
+  font-family: monospace;
+  color: #00ff00; 
+  overflow-x: auto;
+}
+
+main a {
+  color: #f44336;
+  text-decoration: none;
+}
+
+main a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+  color: #888;
+}
+
+@media (max-width: 768px) {
+  
+  body {
+    flex-direction: column;
+  }
+
+  #navbar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  #navbar header {
+    font-size: 20px;
+    margin: 0;
+  }
+
+  #navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #navbar ul li {
+    margin: 5px 10px;
+  }
+
+  #navbar ul li a {
+    font-size: 16px;
+  }
+
+  
+  #main-doc {
+    margin-left: 0;
+    padding: 10px;
+  }
+}
+
+
+@media (max-width: 480px) {
+ 
+  #navbar {
+    width: 100%;
+    position: relative;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #navbar ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #navbar ul li {
+    margin: 8px 0;
+  }
+
+  #navbar ul li a {
+    font-size: 14px;
+  }
+
+ 
+  #main-doc {
+    margin-left: 0;
+    padding: 5px;
+  }
+
+  main article {
+    font-size: 14px;
+  }
+
+  main article code {
+    font-size: 14px;
+  }
+}
