@@ -1,20 +1,23 @@
 # JavaScript Documentation Page
 
-A technical reference page covering JavaScript fundamentals, served with Flask.
+A one-page reference of JavaScript basics, written while learning.
 
 ## Features
-- Sidebar navigation across JavaScript topics (variables, scope, data types, control flow, loops, functions)
-- Code examples and MDN reference link
 
-## Tech Stack
-- Python
-- Flask
-- HTML / CSS
+- Sidebar navigation
+- Variables, scope, data types, control flow, loops and functions with examples
 
-## How to Run
+## Built with
+
+HTML, CSS, served with Flask
+
+## Run locally
+
 ```bash
+git clone https://github.com/ykxx9/js-documentation-.git
+cd js-documentation-
 pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://127.0.0.1:7000` in your browser.
+Then open http://127.0.0.1:8000
