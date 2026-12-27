@@ -1,5 +1,9 @@
 # JavaScript Documentation Page
 
+**Live demo:** https://js-documentation-6cx8.onrender.com
+
+_Hosted on Render's free plan, so the first load can take about a minute._
+
 A one-page reference of JavaScript basics, written while learning.
 
 ## Features
